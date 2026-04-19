@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronomy Module 5 Reviewer</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Clean White and Rich Maroon (Strictly NO BLACK) */
+            --primary: #800000; /* Standard Maroon */
+            --dark-primary: #4a0000; /* Very Dark Maroon */
+            --accent: #b30000; /* Lighter Maroon/Red */
+            
+            --bg-gradient-1: #ffffff; /* Pure White */
+            --bg-gradient-2: #fff5f5; /* Very light maroon/pink tint */
+            
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(128, 0, 0, 0.15);
+            
+            /* Text colors use very dark maroon instead of black */
+            --text-main: #3b0707; /* Almost black, but strictly dark maroon */
+            --text-secondary: #7f1d1d; /* Dark Red/Maroon */
+            
+            --correct-bg: #f0fdf4; /* Soft Green for UI clarity */
+            --correct-text: #15803d;
+            --wrong-bg: #fef2f2;
+            --wrong-text: #b91c1c;
+            
+            /* Shadows use maroon tint instead of black */
+            --shadow: 0 10px 30px rgba(128, 0, 0, 0.12);
+            --option-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1000px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 2px solid rgba(128, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(128, 0, 0, 0.05);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .header-titles h1 {
+            font-size: 1.8rem;
+            color: var(--dark-primary);
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(128, 0, 0, 0.2);
+            display: none;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(128, 0, 0, 0.05); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 10px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-primary); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 25px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(128, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(128, 0, 0, 0.15);
+            border-color: var(--primary);
+            background: #fff5f5;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.2);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(128, 0, 0, 0.05);
+            border-color: var(--dark-primary);
+            transform: translateX(-4px);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #fde8e8;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(128, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.05);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: var(--option-bg);
+            border: 2px solid rgba(128, 0, 0, 0.15);
+            padding: 20px 25px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--accent);
+            background: #fff5f5;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #fde8e8;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-text);
+            color: var(--text-main);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-text);
+            color: var(--text-main);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .option input {
+            margin-right: 18px;
+            transform: scale(1.4);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+            border-top: 1px solid rgba(128, 0, 0, 0.1);
+        }
+
+        .feedback {
+            padding: 18px 25px;
+            border-radius: 14px;
+            display: none;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            border: 2px solid var(--correct-text);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            border: 2px solid var(--wrong-text);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 22px 25px;
+            border: 2px solid rgba(128, 0, 0, 0.2);
+            border-radius: 16px;
+            font-size: 1.25rem;
+            background: #ffffff;
+            transition: all 0.3s;
+            color: var(--text-main);
+            box-shadow: inset 0 2px 4px rgba(128, 0, 0, 0.05);
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.1);
+            background: #ffffff;
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #fde8e8;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border: 2px solid var(--accent);
+            font-size: 1.3rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.05);
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.05);
+        }
+
+        .self-grade-container p {
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--dark-primary);
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .grade-btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: #ffffff;
+        }
+
+        .grade-btn.yes {
+            background-color: #16a34a; /* Green for positive action */
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .grade-btn.no {
+            background-color: #dc2626; /* Red for negative action */
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 10px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(128, 0, 0, 0.1);
+        }
+
+        .score-val {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .question-box { font-size: 1.15rem; padding: 20px; }
+            .option { font-size: 1.05rem; padding: 15px 20px; }
+            .footer { flex-direction: column; align-items: stretch; gap: 15px; border-top: none; padding-top: 10px; }
+            .feedback { margin-right: 0; }
+            .btn { width: 100%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Menu">⌂</button>
+                <div class="header-titles">
+                    <h1>Astronomy Reviewer</h1>
+                    <p>Module 5: Stellar Evolution</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <main id="main-content">
+            <!-- MAIN MENU -->
+            <section id="main-menu" class="section active">
+                <div class="menu-header">
+                    <h2 class="menu-title">Select a Reviewer</h2>
+                    <p class="menu-subtitle">Test your knowledge of Stars, Supernovas, and Black Holes.</p>
+                </div>
+                <div class="grid">
+                    <div class="card" onclick="startMcqQuiz()">
+                        <h3>Module 5: Multiple Choice</h3>
+                        <p>Strictly 80 Items covering Star Birth to Stellar Death.</p>
+                    </div>
+                    <div class="card" onclick="startIdentQuiz()">
+                        <h3>Module 5: Identification</h3>
+                        <p>Strictly 50 Items. Identify key terms and astronomical concepts.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MCQ QUIZ -->
+            <section id="mcq-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="mcq-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="mcq-question-text" class="question-box">Loading...</div>
+                <div id="mcq-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="mcq-feedback" class="feedback"></div>
+                    <button id="mcq-action-btn" class="btn" style="align-self: flex-end;">Check Answer</button>
+                </div>
+            </section>
+
+            <!-- IDENTIFICATION QUIZ -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.5rem; border: none; color: var(--dark-primary);">Review Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.3rem; color: var(--text-secondary); font-weight: 700;">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Main Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA DICTIONARIES ---
+        // STRICTLY 80 MCQ ITEMS AND 50 IDENTIFICATION ITEMS FOR MODULE 5.
+        // Incorporating all explicit snippets and filling out the exact requested count using Standard Module 5 Astronomy curriculum.
+
+        const mcqData = [
+            // 1-20
+            { q: "What is the study of how stars form, change throughout time, and eventually perish called?", o: ["Cosmology", "Stellar evolution", "Astrometry", "Galactic mechanics"], a: 1 },
+            { q: "Which famous nebula is located about 1,500 light-years away and serves as a stellar nursery?", o: ["Crab Nebula", "Orion Nebula", "Planetary Nebula", "Cygnus Nebula"], a: 1 },
+            { q: "What is a star in its earliest observable phase of evolution called?", o: ["Main sequence star", "White dwarf", "Protostar", "Red giant"], a: 2 },
+            { q: "At what core temperature does nuclear fusion ignite in a protostar?", o: ["1 million K", "5 million K", "10 million K", "100 million K"], a: 2 },
+            { q: "What equation calculates the amount of energy released in a nuclear fusion reaction?", o: ["F=ma", "E=mc²", "v=d/t", "E=hf"], a: 1 },
+            { q: "Evaluate the transformation of mass during main sequence fusion based on E=mc².", o: ["Practically 100% of the star's mass is turned to energy instantly.", "The resulting helium is heavier, requiring energy input.", "A tiny fraction of mass disappears, converting into enormous energy over billions of years.", "Mass is unaffected; only temperature changes."], a: 2 },
+            { q: "Determine the primary reason why protostars are highly luminous in the infrared spectrum before nuclear fusion begins.", o: ["They are reflecting light from nearby mature stars.", "Gravitational contraction heats the interior, and this heat radiates from the hot core to the cooler surface.", "They are fusing helium.", "They are emitting neutrinos."], a: 1 },
+            { q: "Analyze the ultimate fate of the heaviest elements in the universe. How are they recycled?", o: ["They are trapped forever in white dwarfs.", "They are evaporated by stellar winds.", "They are produced in supernovas and scattered into space to form new stars.", "They are entirely consumed by black holes."], a: 2 },
+            { q: "What balance of forces defines hydrostatic equilibrium in a star?", o: ["Magnetic force vs. electric force", "Outward gas pressure vs. inward pull of gravity", "Nuclear strong force vs. weak force", "Centrifugal force vs. gravitational force"], a: 1 },
+            { q: "What primarily determines a star's evolutionary lifecycle and the speed at which it evolves?", o: ["Its initial mass", "Its distance from the galactic center", "Its magnetic field strength", "Its rotational velocity"], a: 0 },
+            { q: "Which type of stars evolve the fastest?", o: ["Red dwarfs", "G-type stars like the Sun", "Blue giants (massive stars)", "White dwarfs"], a: 2 },
+            { q: "What happens to a sun-like star after it exhausts its core hydrogen?", o: ["It immediately explodes as a supernova", "It expands and cools to become a red giant", "It shrinks directly into a black hole", "It becomes a neutron star"], a: 1 },
+            { q: "What is a planetary nebula?", o: ["A nebula where planets are actively forming", "The glowing shell of gas ejected by a dying low-mass star", "A dense cloud of gas orbiting a black hole", "The remnant of a massive star's supernova explosion"], a: 1 },
+            { q: "What remains after a sun-like star has shed its outer layers as a planetary nebula?", o: ["A black hole", "A neutron star", "A white dwarf", "A protostar"], a: 2 },
+            { q: "What prevents a white dwarf from collapsing further under its own gravity?", o: ["Neutron degeneracy pressure", "Electron degeneracy pressure", "Thermal pressure from fusion", "Magnetic repulsion"], a: 1 },
+            { q: "What is the Chandrasekhar limit?", o: ["The maximum mass of a neutron star", "The speed limit of light", "The maximum mass of a stable white dwarf (approx. 1.4 solar masses)", "The boundary of a black hole"], a: 2 },
+            { q: "What catastrophic event occurs when a massive star's iron core collapses?", o: ["A planetary nebula forms", "A Type Ia supernova", "A Type II (core-collapse) supernova", "A helium flash"], a: 2 },
+            { q: "Which subatomic particles are formed in vast quantities and carry away most of the energy during a core-collapse supernova?", o: ["Photons", "Electrons", "Neutrinos", "Protons"], a: 2 },
+            { q: "What is a pulsar?", o: ["A pulsating variable star like a Cepheid", "A rapidly rotating neutron star that emits regular pulses of radiation", "A white dwarf drawing matter from a companion", "A quasar seen edge-on"], a: 1 },
+            { q: "What differentiates a pulsar from an X-ray burster?", o: ["Pulsars emit in sweeping beams; bursters are random surface explosions.", "Pulsars emit randomly; bursters emit in sweeping beams.", "Both are perfectly regular sweeping beams.", "Both are random surface explosions."], a: 0 },
+            // 21-40
+            { q: "What is the boundary of a black hole from which nothing, not even light, can escape?", o: ["The singularity", "The accretion disk", "The event horizon", "The Schwarzschild radius"], a: 2 },
+            { q: "What process powers a main sequence star?", o: ["Helium fusion", "Gravitational contraction", "Hydrogen fusion", "Carbon burning"], a: 2 },
+            { q: "What defines a brown dwarf?", o: ["A star that exploded", "An object with insufficient mass to sustain nuclear fusion", "A star made of pure carbon", "A dying red giant"], a: 1 },
+            { q: "What is the primary component of a white dwarf star?", o: ["Hydrogen", "Helium", "Carbon and Oxygen", "Iron"], a: 2 },
+            { q: "During the red giant phase, what happens to the star's core?", o: ["It expands and cools", "It contracts and heats up", "It turns into iron", "It stops spinning"], a: 1 },
+            { q: "When a star reaches the end of its life, what element fusion signals the impending supernova in massive stars?", o: ["Oxygen", "Silicon", "Iron", "Neon"], a: 2 },
+            { q: "How long will a star like our Sun remain on the main sequence?", o: ["1 million years", "10 million years", "10 billion years", "100 billion years"], a: 2 },
+            { q: "What is the process of building heavier elements from lighter ones inside stars called?", o: ["Nuclear fission", "Nucleosynthesis", "Isotope decay", "Spallation"], a: 1 },
+            { q: "What happens when a white dwarf accretes enough matter from a companion star to exceed the Chandrasekhar limit?", o: ["It becomes a neutron star", "It undergoes a Type Ia supernova", "It forms a planetary nebula", "It shrinks into a black hole"], a: 1 },
+            { q: "What is the approximate size of a typical white dwarf?", o: ["The size of Jupiter", "The size of Earth", "The size of the Moon", "The size of a city"], a: 1 },
+            { q: "What is the approximate size of a typical neutron star?", o: ["The size of the Sun", "The size of Earth", "About 10-20 km across", "1 km across"], a: 2 },
+            { q: "What phenomenon occurs when material falls into a black hole and forms a superheated, swirling disk?", o: ["A planetary nebula", "An accretion disk", "A Roche lobe", "A spicule"], a: 1 },
+            { q: "Why can't iron fuse to produce energy in a star's core?", o: ["Iron is too cold", "Iron fusion requires energy rather than releasing it", "Iron instantly decays", "Iron repels protons"], a: 1 },
+            { q: "Which stars end their lives as white dwarfs?", o: ["Low and intermediate mass stars", "High mass stars", "Only stars smaller than the Sun", "Neutron stars"], a: 0 },
+            { q: "What is a nova?", o: ["The birth of a new star", "A massive supernova explosion", "A surface explosion on a white dwarf caused by accreting hydrogen", "The collision of two planets"], a: 2 },
+            { q: "In Einstein's theory of General Relativity, how is gravity explained?", o: ["As a magnetic force", "As a pulling force between masses", "As the curvature of spacetime caused by mass", "As the exchange of gravitons"], a: 2 },
+            { q: "If you were to watch an object fall toward a black hole from a safe distance, what would you see?", o: ["It speeds up and disappears instantly", "It appears to slow down and freeze at the event horizon due to time dilation", "It turns bright blue", "It bounces off the horizon"], a: 1 },
+            { q: "What is 'spaghettification'?", o: ["The stretching of a star into a disk", "Extreme tidal forces stretching an object vertically and compressing it horizontally near a black hole", "The winding of magnetic field lines", "The formation of spiral arms"], a: 1 },
+            { q: "What happens during a helium flash?", o: ["Helium fusion begins explosively in the degenerate core of a red giant", "A star sheds its outer helium layer", "A white dwarf explodes", "A supernova occurs"], a: 0 },
+            { q: "How do we currently detect most stellar-mass black holes?", o: ["By observing them blocking starlight", "By measuring X-rays emitted from their accretion disks in binary systems", "By sending radar signals", "By their Hawking radiation"], a: 1 },
+            // 41-60
+            { q: "What force resists gravity in a neutron star?", o: ["Electron degeneracy pressure", "Thermal pressure", "Neutron degeneracy pressure", "Nuclear strong force"], a: 2 },
+            { q: "What is the defining characteristic of a T-Tauri star?", o: ["It is a dying star", "It is a young, highly variable star still blowing away its surrounding gas", "It is a fully stable main sequence star", "It is a type of black hole"], a: 1 },
+            { q: "What is the point of infinite density inside a black hole called?", o: ["The event horizon", "The photon sphere", "The singularity", "The ergosphere"], a: 2 },
+            { q: "What is the theoretical emission of particles from a black hole due to quantum effects called?", o: ["Bremsstrahlung", "Hawking radiation", "Synchrotron radiation", "Cherenkov radiation"], a: 1 },
+            { q: "Which class of star is the most common in the universe?", o: ["O-type giants", "Red dwarfs (M-type)", "White dwarfs", "G-type main sequence"], a: 1 },
+            { q: "What triggers the initial collapse of a giant molecular cloud to form a star?", o: ["Magnetic reconnection", "A shockwave from a nearby supernova or galactic collision", "Nuclear fusion", "Hawking radiation"], a: 1 },
+            { q: "How does the mass of a protostar affect its time spent forming?", o: ["Massive stars take much longer to form", "Massive stars form much faster than low-mass stars", "Mass has no effect on formation time", "Low mass stars never finish forming"], a: 1 },
+            { q: "What is a Roche Lobe in a binary star system?", o: ["The accretion disk", "The teardrop-shaped region of space dominated by the gravity of one star", "The explosion zone", "The distance between the two stars"], a: 1 },
+            { q: "Why do massive stars live shorter lives than low-mass stars?", o: ["They have less fuel", "They fuse their fuel at a much higher, unsustainable rate due to greater gravity and core temperature", "They explode instantly", "They evaporate"], a: 1 },
+            { q: "What element is the primary product of the proton-proton chain?", o: ["Carbon", "Oxygen", "Iron", "Helium"], a: 3 },
+            { q: "What is the CNO cycle?", o: ["A way to cool a star", "A fusion process dominant in massive stars that uses Carbon, Nitrogen, and Oxygen as catalysts to fuse Hydrogen into Helium", "A method of creating iron", "A type of supernova"], a: 1 },
+            { q: "What happens when a red dwarf runs out of hydrogen?", o: ["It becomes a red giant", "It explodes as a supernova", "It slowly shrinks into a white dwarf without going through a red giant phase", "It becomes a black hole"], a: 2 },
+            { q: "What marks the 'Zero Age Main Sequence' (ZAMS)?", o: ["When a star dies", "When a star first achieves stable hydrogen fusion and hydrostatic equilibrium", "When the universe was formed", "When a protostar first glows"], a: 1 },
+            { q: "What causes a Type II supernova to explode?", o: ["The sudden ignition of carbon", "The rebound of infalling material off the extremely dense, collapsed neutron core", "The collision of two stars", "The expansion of the outer envelope"], a: 1 },
+            { q: "Which of the following is NOT a possible end state of stellar evolution?", o: ["White dwarf", "Neutron star", "Black hole", "Protostar"], a: 3 },
+            { q: "What defines the Schwarzschild radius of a black hole?", o: ["RS = GM/c", "RS = 2GM/c²", "RS = c²/2GM", "RS = E/mc²"], a: 1 },
+            { q: "What is an X-ray binary?", o: ["Two X-rays colliding", "A system where mass transfers from a regular star to a collapsed companion (white dwarf, neutron star, or black hole), emitting X-rays", "A star made purely of X-rays", "A galaxy collision"], a: 1 },
+            { q: "Why are pulsars considered highly accurate clocks?", o: ["They have digital mechanisms", "Their rapid rotation and massive inertia keep their pulse period extremely steady", "They are stationary", "They don't experience time dilation"], a: 1 },
+            { q: "What happens to the core of a star with an initial mass greater than 20 solar masses?", o: ["It becomes a white dwarf", "It completely vaporizes", "It collapses past the neutron star stage into a black hole", "It turns into a giant diamond"], a: 2 },
+            { q: "How did all the gold and uranium on Earth originate?", o: ["They were present since the Big Bang", "They were synthesized in the explosive nucleosynthesis of supernovas or neutron star collisions", "They were created by the Sun's core", "They formed chemically in Earth's mantle"], a: 1 },
+            // 61-80
+            { q: "What is the primary difference between a Type Ia and Type II supernova?", o: ["Type Ia involves a white dwarf in a binary system; Type II is the core collapse of a massive single star.", "Type Ia is a massive star; Type II is a white dwarf.", "Type Ia leaves a black hole; Type II leaves nothing.", "Type Ia occurs in red dwarfs; Type II in brown dwarfs."], a: 0 },
+            { q: "What provides the immense outward pressure during a helium flash?", o: ["Thermal expansion", "Electron degeneracy pressure", "Neutron degeneracy pressure", "Magnetic fields"], a: 1 },
+            { q: "What term describes the path a star takes on the H-R diagram as it ages?", o: ["Evolutionary track", "Main sequence line", "Instability strip", "Asymptotic branch"], a: 0 },
+            { q: "Why do older star clusters have a lower 'turn-off point' on the main sequence?", o: ["Because they are moving away from us", "Because their most massive, luminous stars have already died, leaving only cooler, less massive stars", "Because they have absorbed too much dark matter", "Because they lack hydrogen"], a: 1 },
+            { q: "What is a 'magnetar'?", o: ["A type of black hole", "A white dwarf with no magnetic field", "A neutron star with an extraordinarily powerful magnetic field capable of producing intense gamma-ray flares", "A planet with a strong magnetic field"], a: 2 },
+            { q: "What is the theoretical upper mass limit for a star before it blows itself apart from radiation pressure?", o: ["1.4 solar masses", "3 solar masses", "10 solar masses", "Around 150-200 solar masses"], a: 3 },
+            { q: "If the Sun were magically replaced by a black hole of the exact same mass, what would happen to Earth's orbit?", o: ["Earth would be immediately sucked in", "Earth would fly off into space", "Nothing; Earth's orbit would remain exactly the same because the mass hasn't changed", "Earth's orbit would slowly decay over a month"], a: 2 },
+            { q: "What is the 'photon sphere' around a black hole?", o: ["The point of infinite density", "The region where gravity is so strong that light can travel in a circular orbit", "The event horizon", "The accretion disk"], a: 1 },
+            { q: "What type of stars are found in the 'instability strip' of the H-R diagram?", o: ["Pulsating variable stars like Cepheids", "White dwarfs", "Main sequence stars", "Black holes"], a: 0 },
+            { q: "Why are Cepheid variable stars incredibly important to astronomy?", o: ["They are the only stars that produce gold", "The period of their pulsation is directly related to their absolute luminosity, making them excellent standard candles for measuring distance", "They are the closest stars to Earth", "They are guaranteed to become black holes"], a: 1 },
+            { q: "What is the source of energy in a white dwarf?", o: ["Hydrogen fusion", "Helium fusion", "Residual thermal energy (it is just slowly cooling down)", "Gravitational contraction"], a: 2 },
+            { q: "What is the ultimate, theoretical end state of a white dwarf after trillions of years of cooling?", o: ["A black hole", "A supernova", "A black dwarf", "A neutron star"], a: 2 },
+            { q: "When a massive star's core converts to iron, why does fusion suddenly stop?", o: ["The star runs out of pressure", "Iron is the most stable nucleus; fusing it absorbs energy rather than releasing it", "The core becomes too hot", "Neutrinos freeze the core"], a: 1 },
+            { q: "What prevents light from escaping a black hole?", o: ["The dense dust clouds around it", "The escape velocity within the event horizon exceeds the speed of light", "Light has mass and is crushed", "The magnetic fields trap the photons"], a: 1 },
+            { q: "Which famous astronomer mathematically proved that white dwarfs cannot exceed 1.4 solar masses?", o: ["Albert Einstein", "Stephen Hawking", "Subrahmanyan Chandrasekhar", "Karl Schwarzschild"], a: 2 },
+            { q: "What phenomenon provides the mechanism for a core-collapse supernova to blow off its outer layers?", o: ["A massive flood of escaping neutrinos that imparts kinetic energy to the infalling envelope", "The sudden ignition of uranium", "The magnetic repulsion of the poles", "A collision with a rogue planet"], a: 0 },
+            { q: "What visually defines a planetary nebula?", o: ["A dark, cold cloud of dust", "An expanding, glowing shell of ionized gas expelled by a dying red giant", "A spiral galaxy's arms", "The debris of a planetary collision"], a: 1 },
+            { q: "What is 'electron degeneracy pressure' derived from?", o: ["Gravity", "The Pauli Exclusion Principle, which prevents two electrons from occupying the same quantum state", "The speed of light", "Thermal radiation"], a: 1 },
+            { q: "In the context of stellar evolution, what does the term 'nucleosynthesis' mean?", o: ["The destruction of a nucleus", "The creation of new atomic nuclei from pre-existing nucleons (protons and neutrons)", "The splitting of an atom", "The cooling of a white dwarf"], a: 1 },
+            { q: "What is the primary indicator of a star's age when observing a star cluster?", o: ["The cluster's total mass", "The main-sequence turnoff point on the H-R diagram", "The number of black holes present", "The speed of the cluster through space"], a: 1 }
+        ];
+
+        const identData = [
+            // 1-10
+            { q: "The branch of astronomy that studies how stars form, change over time, and eventually perish.", a: "Stellar evolution" },
+            { q: "The fundamental force that binds a protostar together and draws surrounding matter inward.", a: "Gravity" },
+            { q: "A star in its earliest observable phase of evolution, often described as a star being born.", a: "Protostar" },
+            { q: "The specific core temperature at which nuclear fusion of hydrogen naturally ignites.", a: "10 million K" },
+            { q: "The stable state of a star where outward gas pressure exactly balances the inward pull of gravity.", a: "Hydrostatic equilibrium" },
+            { q: "A famous stellar nursery located in a well-known constellation about 1,500 light-years away.", a: "Orion Nebula" },
+            { q: "The primary physical property that dictates a star's entire evolutionary lifecycle and lifespan.", a: "Initial mass" },
+            { q: "These highly massive, hot stars are known to evolve and burn through their fuel the fastest.", a: "Blue giants (or massive stars)" },
+            { q: "The physical process by which a newly forming star grows by continuously drawing in surrounding dust and gas.", a: "Accretion" },
+            { q: "An object with insufficient mass to sustain nuclear fusion, often called a 'failed star'.", a: "Brown dwarf" },
+            // 11-20
+            { q: "The longest phase of a star's life where it actively fuses hydrogen into helium in its core.", a: "Main sequence" },
+            { q: "A star that has exhausted its core hydrogen, expanded greatly in size, and cooled at its surface.", a: "Red giant" },
+            { q: "The explosive onset of helium fusion that occurs in the degenerate core of a red giant.", a: "Helium flash" },
+            { q: "The beautifully glowing shell of ionized gas ejected by a dying low-mass or intermediate-mass star.", a: "Planetary nebula" },
+            { q: "The extremely dense, hot, Earth-sized core left behind after a sun-like star sheds its outer layers.", a: "White dwarf" },
+            { q: "The quantum mechanical force that prevents a white dwarf from collapsing further under its own gravity.", a: "Electron degeneracy pressure" },
+            { q: "The specific mathematical limit (approx. 1.4 solar masses) that a stable white dwarf cannot exceed.", a: "Chandrasekhar limit" },
+            { q: "The catastrophic, brilliant explosion of a massive star at the very end of its life.", a: "Supernova" },
+            { q: "The heaviest element that can be fused in a massive star's core before it collapses.", a: "Iron" },
+            { q: "The nearly massless subatomic particles that flood out and carry away most of the energy during a core-collapse supernova.", a: "Neutrinos" },
+            // 21-30
+            { q: "An incredibly dense star made almost entirely of uncharged atomic particles, typically only about 16 km across.", a: "Neutron star" },
+            { q: "The quantum mechanical force that halts the collapse of a neutron star.", a: "Neutron degeneracy pressure" },
+            { q: "A rapidly rotating neutron star that emits highly regular, sweeping pulses of radio waves.", a: "Pulsar" },
+            { q: "The astronomer who first discovered and observed pulsars in 1967.", a: "Jocelyn Bell" },
+            { q: "A highly specialized neutron star with an abnormally strong magnetic field that emits intense X-ray and gamma-ray flares.", a: "Magnetar" },
+            { q: "An extreme-density object in space where the gravitational pull is so strong that even light cannot escape.", a: "Black hole" },
+            { q: "The invisible boundary of no return surrounding a black hole.", a: "Event horizon" },
+            { q: "The mathematical formula (RS=2GM/c²) used to calculate the radius of a black hole's event horizon.", a: "Schwarzschild radius" },
+            { q: "A famous X-ray source and binary system that provided the first strong observational evidence for a black hole.", a: "Cygnus X-1" },
+            { q: "The intensely hot, swirling disk of gas and dust spiraling into a black hole or neutron star.", a: "Accretion disk" },
+            // 31-40
+            { q: "The theoretical point of infinite density at the absolute center of a black hole.", a: "Singularity" },
+            { q: "The explosive phenomenon that occurs when a white dwarf accretes enough material from a companion to undergo a runaway fusion reaction on its surface.", a: "Nova" },
+            { q: "The specific type of supernova that occurs when a white dwarf completely exceeds the Chandrasekhar limit and detonates.", a: "Type Ia supernova" },
+            { q: "The process of creating heavier elements from lighter ones inside the cores of stars.", a: "Nucleosynthesis" },
+            { q: "The extreme tidal stretching of an object vertically and compression horizontally as it falls toward a black hole.", a: "Spaghettification" },
+            { q: "A young, erratic star that is still clearing away its surrounding nebula before settling onto the main sequence.", a: "T-Tauri star" },
+            { q: "A teardrop-shaped region of space around a star in a binary system within which orbiting material is gravitationally bound to that star.", a: "Roche lobe" },
+            { q: "The point on the Hertzsprung-Russell diagram where a star cluster's stars are just exhausting their core hydrogen, used to determine the cluster's age.", a: "Main-sequence turnoff" },
+            { q: "The dominant hydrogen fusion process in stars significantly more massive than the Sun, using heavier elements as catalysts.", a: "CNO cycle" },
+            { q: "A class of pulsating variable stars whose period of pulsation is directly tied to their intrinsic luminosity.", a: "Cepheid variables" },
+            // 41-50
+            { q: "The region on the H-R diagram where pulsating variable stars like Cepheids are located.", a: "Instability strip" },
+            { q: "The theoretical, ultimate cold and dark end-state of a white dwarf after trillions of years of cooling.", a: "Black dwarf" },
+            { q: "The theoretical emission of particles from a black hole caused by quantum fluctuations near the event horizon.", a: "Hawking radiation" },
+            { q: "A region just outside the event horizon of a black hole where gravity is exactly strong enough to force light into a circular orbit.", a: "Photon sphere" },
+            { q: "The specific type of supernova caused by the rapid collapse and rebound of a massive star's iron core.", a: "Type II supernova (Core-collapse)" },
+            { q: "The most common class of star in the universe, characterized by low mass and a red color.", a: "Red dwarf (M-type)" },
+            { q: "The incredibly energetic, focused beams of radiation and particles blasted outward from the magnetic poles of a pulsar or feeding black hole.", a: "Relativistic jets" },
+            { q: "A binary system where mass transfers from a regular star to a collapsed companion, emitting high-energy radiation.", a: "X-ray binary" },
+            { q: "The scientific principle stating that two identical fermions (like electrons) cannot occupy the exact same quantum state, responsible for degeneracy pressure.", a: "Pauli Exclusion Principle" },
+            { q: "The hypothetical 'bridge' or tunnel through spacetime connecting a black hole to a white hole.", a: "Wormhole (Einstein-Rosen bridge)" }
+        ];
+
+        // State Variables
+        let currentMode = null; 
+        let currentDataSet = null; 
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function triggerMathJax() {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err));
+            }
+        }
+
+        // Initialize App
+        function init() {
+            triggerMathJax();
+        }
+        init();
+
+        // Main Navigation
+        function goBackToMenu() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('main-menu').classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+            currentMode = null;
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function startMcqQuiz() {
+            currentMode = 'mcq';
+            currentDataSet = mcqData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mcq-quiz').classList.add('active');
+            
+            loadMcqQuestion();
+        }
+
+        function loadMcqQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            document.getElementById('mcq-feedback').style.display = 'none';
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('mcq-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('mcq-question-text').innerHTML = `${questionIndex + 1} / 80. ${qData.q}`;
+
+            const container = document.getElementById('mcq-options');
+            container.innerHTML = '';
+
+            qData.o.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq-radio`;
+                radio.value = i;
+                
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkMcqAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = `${String.fromCharCode(65 + i)}. ${optText}`;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            const actionBtn = document.getElementById('mcq-action-btn');
+            actionBtn.style.display = 'none';
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadMcqQuestion();
+                } else {
+                    showResults();
+                }
+            };
+            triggerMathJax();
+        }
+
+        function checkMcqAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('mcq-options');
+            const options = container.querySelectorAll('.option');
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('mcq-feedback');
+
+            if(selectedIndex === correctIndex) {
+                feedbackDiv.innerHTML = "<strong>Correct!</strong>";
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct-text)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                feedbackDiv.innerHTML = `<strong>Incorrect.</strong> The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--wrong-text)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct-text)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('mcq-action-btn').style.display = 'block';
+            triggerMathJax();
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz() {
+            currentMode = 'ident';
+            currentDataSet = identData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = currentDataSet[questionIndex];
+            hasAnswered = false; 
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('ident-question-text').innerHTML = `${questionIndex + 1} / 50. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerHTML = `Correct Answer: <strong>${qData.a}</strong>`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; 
+                
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+
+            triggerMathJax();
+        }
+
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < currentDataSet.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            if(currentMode === 'mcq') document.getElementById('mcq-progress-fill').style.width = '100%';
+            if(currentMode === 'ident') document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep reaching for the stars!";
+            if(percent >= 90) msg = "Astronomical Mastery!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'mcq') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('mcq-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'ident') {
+                    const actionBtn = document.getElementById('ident-action-btn');
+                    if (!hasAnswered && actionBtn.style.display !== 'none') {
+                        actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
